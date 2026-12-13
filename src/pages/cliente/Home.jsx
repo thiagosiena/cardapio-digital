@@ -58,7 +58,12 @@ function Home() {
       ? todosProdutos
       : (categorias.find((c) => c.id === categoriaAtiva)?.produtos || []);
 
+  // A foto tem URL própria na API (cache longo no navegador). O base64 só
+  // aparece se este build subir antes da API nova: as duas convivem no deploy.
   const getImagemSrc = (item) => {
+    if (item.imagem_url) {
+      return `${API_URL}${item.imagem_url}`;
+    }
     if (item.imagem_base64) {
       return `data:image/jpeg;base64,${item.imagem_base64}`;
     }
@@ -122,6 +127,8 @@ function Home() {
                 src={getImagemSrc(item)}
                 alt={item.nome}
                 className="product-img"
+                loading="lazy"
+                decoding="async"
                 onError={(e) => {
                   e.target.src = "/assets/placeholder.png";
                 }}

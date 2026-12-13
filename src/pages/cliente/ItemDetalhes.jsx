@@ -35,6 +35,9 @@ function ItemDetalhes() {
 
   const getImagemSrc = () => {
     if (!item) return PLACEHOLDER;
+    if (item.imagem_url) {
+      return `${API_URL}${item.imagem_url}`;
+    }
     if (item.imagem_base64) {
       return `data:image/jpeg;base64,${item.imagem_base64}`;
     }
